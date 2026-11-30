@@ -2,7 +2,7 @@
 export declare const P: {
     readonly essentials: {
         readonly price_mo: 89;
-        readonly price_yr: 1068;
+        readonly price_yr: 960;
         readonly hosted: true;
         readonly bandwidth_gb: 10;
         readonly ai_credits: 100;
@@ -17,7 +17,7 @@ export declare const P: {
     };
     readonly managed: {
         readonly price_mo: 199;
-        readonly price_yr: 2388;
+        readonly price_yr: 2148;
         readonly hosted: true;
         readonly bandwidth_gb: 25;
         readonly ai_credits: 400;
@@ -32,7 +32,7 @@ export declare const P: {
     };
     readonly white_glove: {
         readonly price_mo: 449;
-        readonly price_yr: 5388;
+        readonly price_yr: 4848;
         readonly hosted: true;
         readonly bandwidth_gb: 100;
         readonly ai_credits: 1200;
@@ -118,6 +118,7 @@ export declare const BILLING: {
     readonly suspension_hold_days: 60;
     readonly data_retention_days: 30;
     readonly annual_renewal_notice_days: 30;
+    readonly annual_discount_pct: 10;
     readonly price_change_notice_days: 30;
     readonly offboarding_days: 14;
 };
@@ -126,14 +127,24 @@ export declare const SLA_PCT: string;
 /** Per-tier free-build retail USD, pre-formatted with thousands separators. */
 export declare const APB_MGD_USD: string;
 export declare const APB_WG_USD: string;
+/** Headline discount for paying the year upfront, e.g. `10`. */
+export declare const ANNUAL_DISCOUNT_PCT: 10;
+type AnnualTier = "essentials" | "managed" | "white_glove";
 /**
- * Essentials annual is structured as "pay for N months instead of 12".
- * Derive N from `price_yr / price_mo` so the copy can't drift if the
- * discount ratio changes. Today: $1,068 / $89 = 12 months billed → 0 free
- * (annual is 12× monthly since v0.3.2; there is no annual discount).
+ * Per-month equivalent of the yearly price, in whole dollars
+ * (`960 / 12 = 80`). price_yr is set so this divides evenly.
  */
-export declare const ESSENTIALS_MONTHS_BILLED: number;
-export declare const ESSENTIALS_MONTHS_FREE: number;
+export declare function annualMonthlyEquiv(tier: AnnualTier): number;
+/** Dollars saved a year by paying upfront vs 12 monthly payments. */
+export declare function annualSavingUsd(tier: AnnualTier): number;
+/**
+ * @deprecated v0.11.0. Annual is no longer "pay for N months"; it is the
+ * full 12 months at about 10% off (see ANNUAL_DISCOUNT_PCT). Kept so an old
+ * import still compiles. No consumer read these at the time.
+ */
+export declare const ESSENTIALS_MONTHS_BILLED = 12;
+/** @deprecated v0.11.0, see ESSENTIALS_MONTHS_BILLED. */
+export declare const ESSENTIALS_MONTHS_FREE = 0;
 /**
  * Per-page retail rate implied by the free-build offer ($/page). Used in
  * the /pricing "additional pages are an upcharge" copy so the implied
@@ -171,4 +182,5 @@ export declare const CHANGE_TURNAROUND: {
     readonly managed: string;
     readonly white_glove: string;
 };
+export {};
 //# sourceMappingURL=derived.d.ts.map

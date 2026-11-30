@@ -44,16 +44,32 @@ export const SLA_PCT = (PRICING.sla.target * 100).toFixed(1);
 export const APB_MGD_USD = `$${APB.managed.retail_usd.toLocaleString()}`;
 export const APB_WG_USD = `$${APB.white_glove.retail_usd.toLocaleString()}`;
 
+/** Headline discount for paying the year upfront, e.g. `10`. */
+export const ANNUAL_DISCOUNT_PCT = PRICING.billing.annual_discount_pct;
+
+type AnnualTier = "essentials" | "managed" | "white_glove";
+
 /**
- * Essentials annual is structured as "pay for N months instead of 12".
- * Derive N from `price_yr / price_mo` so the copy can't drift if the
- * discount ratio changes. Today: $1,068 / $89 = 12 months billed → 0 free
- * (annual is 12× monthly since v0.3.2; there is no annual discount).
+ * Per-month equivalent of the yearly price, in whole dollars
+ * (`960 / 12 = 80`). price_yr is set so this divides evenly.
  */
-export const ESSENTIALS_MONTHS_BILLED = Math.round(
-  P.essentials.price_yr / P.essentials.price_mo,
-);
-export const ESSENTIALS_MONTHS_FREE = 12 - ESSENTIALS_MONTHS_BILLED;
+export function annualMonthlyEquiv(tier: AnnualTier): number {
+  return Math.round(P[tier].price_yr / 12);
+}
+
+/** Dollars saved a year by paying upfront vs 12 monthly payments. */
+export function annualSavingUsd(tier: AnnualTier): number {
+  return P[tier].price_mo * 12 - P[tier].price_yr;
+}
+
+/**
+ * @deprecated v0.11.0. Annual is no longer "pay for N months"; it is the
+ * full 12 months at about 10% off (see ANNUAL_DISCOUNT_PCT). Kept so an old
+ * import still compiles. No consumer read these at the time.
+ */
+export const ESSENTIALS_MONTHS_BILLED = 12;
+/** @deprecated v0.11.0, see ESSENTIALS_MONTHS_BILLED. */
+export const ESSENTIALS_MONTHS_FREE = 0;
 
 /**
  * Per-page retail rate implied by the free-build offer ($/page). Used in

@@ -6,6 +6,16 @@
 //
 // Effective: Jun 13, 2026 · v1.4 (AI credit schedule update)
 //
+//   v0.11.0 (2026-11-30) — 10% off for paying the year upfront (Dan, 2026-11-30:
+//     "offer a 10% discount if people pay for the whole annual amount ... make
+//     sure that is a perk"):
+//     • plans.*.price_yr: 1068/2388/5388 → 960/2148/4848, i.e. $80/$179/$404 a
+//       month equivalent (10.1% off; rounded to whole monthly figures so the
+//       page never shows cents). Stripe yearly prices were created to match
+//       (lookup keys wcms_{essentials,growth,premium}_annual_10off).
+//     • annual_discount_pct: NEW, 10. The headline figure the perk is sold on.
+//     • Monthly prices are unchanged. Extra-user add-ons stay at full rate.
+//
 //   v0.10.0 (2026-10-29) — non-payment made stricter (Dan, 2026-10-29):
 //     • overage.reactivation_fee: 49 → 250. Charged when a site taken
 //       offline for non-payment is brought back (dashboard
@@ -156,9 +166,9 @@ export const PRICING = {
         // 1digital-new-site); this bump folds them into the shared source so the
         // overrides can be deleted. Per-action credit schedule + overage rates
         // unchanged.
-        essentials: { price_mo: 89, price_yr: 1068, hosted: true, bandwidth_gb: 10, ai_credits: 100, seats: 1, domains: 1, change_sla_days: 4, support_response: "1 business day", strategy_hours_mo: 0, posture: "guided", sla: false, max_cms_pages: 10 },
-        managed: { price_mo: 199, price_yr: 2388, hosted: true, bandwidth_gb: 25, ai_credits: 400, seats: 2, domains: 1, change_sla_days: 2, support_response: "8 business hours", strategy_hours_mo: 1, posture: "accompanied", sla: true, max_cms_pages: 25 },
-        white_glove: { price_mo: 449, price_yr: 5388, hosted: true, bandwidth_gb: 100, ai_credits: 1200, seats: 4, domains: 3, change_sla_days: 1, support_response: "4 business hours", strategy_hours_mo: 1, posture: "led", sla: true, max_cms_pages: null },
+        essentials: { price_mo: 89, price_yr: 960, hosted: true, bandwidth_gb: 10, ai_credits: 100, seats: 1, domains: 1, change_sla_days: 4, support_response: "1 business day", strategy_hours_mo: 0, posture: "guided", sla: false, max_cms_pages: 10 },
+        managed: { price_mo: 199, price_yr: 2148, hosted: true, bandwidth_gb: 25, ai_credits: 400, seats: 2, domains: 1, change_sla_days: 2, support_response: "8 business hours", strategy_hours_mo: 1, posture: "accompanied", sla: true, max_cms_pages: 25 },
+        white_glove: { price_mo: 449, price_yr: 4848, hosted: true, bandwidth_gb: 100, ai_credits: 1200, seats: 4, domains: 3, change_sla_days: 1, support_response: "4 business hours", strategy_hours_mo: 1, posture: "led", sla: true, max_cms_pages: null },
     },
     // AI Visibility tracker caps — enforced server-side per calendar month.
     // Cost-cap enforcement today is GLOBAL (lib/ai-visibility/cost-tracker.ts);
@@ -236,6 +246,9 @@ export const PRICING = {
         suspension_hold_days: 60, // a suspended site is held this long, then terminated
         data_retention_days: 30,
         annual_renewal_notice_days: 30,
+        // v0.11.0: paying the year upfront takes about 10% off (price_yr above).
+        // Sold as a perk; the real yearly figures are plans.*.price_yr.
+        annual_discount_pct: 10,
         price_change_notice_days: 30,
         offboarding_days: 14,
     },
@@ -280,8 +293,9 @@ export const PRICING = {
     // out of sync over time. Both annual-prepay values now live here as the
     // authoritative source; marketing copy and JSON-LD interpolate.
     //
-    // These cover the ANNUAL PREPAY perk specifically (the build replaces the
-    // cash discount on Managed and White-Glove monthly tiers). (Until v0.8.0
+    // The free build is included on every plan whether paid monthly or
+    // annually (the key name predates that). Since v0.11.0 paying annually
+    // ALSO takes about 10% off: see billing.annual_discount_pct. (Until v0.8.0
     // the White-Glove free build was also part of a founding-member bundle
     // below; that promotion has ended and the block is gone.)
     annual_prepay_build: {

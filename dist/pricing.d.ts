@@ -2,7 +2,7 @@ export declare const PRICING: {
     readonly plans: {
         readonly essentials: {
             readonly price_mo: 89;
-            readonly price_yr: 1068;
+            readonly price_yr: 960;
             readonly hosted: true;
             readonly bandwidth_gb: 10;
             readonly ai_credits: 100;
@@ -17,7 +17,7 @@ export declare const PRICING: {
         };
         readonly managed: {
             readonly price_mo: 199;
-            readonly price_yr: 2388;
+            readonly price_yr: 2148;
             readonly hosted: true;
             readonly bandwidth_gb: 25;
             readonly ai_credits: 400;
@@ -32,7 +32,7 @@ export declare const PRICING: {
         };
         readonly white_glove: {
             readonly price_mo: 449;
-            readonly price_yr: 5388;
+            readonly price_yr: 4848;
             readonly hosted: true;
             readonly bandwidth_gb: 100;
             readonly ai_credits: 1200;
@@ -132,6 +132,7 @@ export declare const PRICING: {
         readonly suspension_hold_days: 60;
         readonly data_retention_days: 30;
         readonly annual_renewal_notice_days: 30;
+        readonly annual_discount_pct: 10;
         readonly price_change_notice_days: 30;
         readonly offboarding_days: 14;
     };
