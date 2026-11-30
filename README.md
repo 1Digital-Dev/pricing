@@ -34,7 +34,8 @@ This package turns that sync from a policy (audit + correct) into a structure (e
 | `SLA_PCT` | Pre-formatted SLA target percentage string (e.g. `"99.9"`). |
 | `APB_MGD_USD`, `APB_WG_USD` | Pre-formatted free-build retail values (e.g. `"$3,500"`). |
 | `APB_MGD_PER_PAGE_USD`, `APB_WG_PER_PAGE_USD` | Implied per-page rate of the free build. |
-| `ESSENTIALS_MONTHS_BILLED`, `ESSENTIALS_MONTHS_FREE` | Derived from `price_yr / price_mo`. |
+| `ANNUAL_DISCOUNT_PCT`, `annualMonthlyEquiv(tier)`, `annualSavingUsd(tier)` | The pay-annually perk (10% off since v0.11.0). |
+| `ESSENTIALS_MONTHS_BILLED`, `ESSENTIALS_MONTHS_FREE` | Deprecated in v0.11.0 (fixed at 12 / 0). |
 | `formatAuditLogRetention(days)` | Helper that renders `null` → `"Unlimited"`, multiples of 365 → `"N year(s)"`, otherwise `"N days"`. |
 
 ## Install
